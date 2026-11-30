@@ -1136,6 +1136,29 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
       </div>
     </div>
   </section>
+  <section class="band white" id="cooperacion" data-tab="respuesta" aria-labelledby="h-coop" style="scroll-margin-top:90px">
+    <div class="wrap">
+      <div class="shead"><div><small class="eyebrow">Cooperación internacional · Patrimonio</small><h2 id="h-coop">Caldas, patrimonio que se reconstruye</h2><p>Propuesta de la Gobernación de Caldas (Secretaría de Cultura) a la Cooperación Italiana (AICS Bogotá y Embajada de Italia) para recuperar el Paisaje Cultural Cafetero y la infraestructura cultural afectados por el sismo.</p><div class="bar4" style="margin-top:10px"></div></div></div>
+      <div class="grid4">
+        <div class="card"><h3 style="font-size:30px">USD 3 a 4 M</h3><p class="sub">Aporte solicitado, en 24 meses, con contrapartida de la Gobernación, los municipios y aliados</p></div>
+        <div class="card"><h3 style="font-size:30px">24 de 27</h3><p class="sub">Municipios con visita técnica de la Secretaría de Cultura a casas de la cultura, bibliotecas, museos y templos</p></div>
+        <div class="card"><h3 style="font-size:30px">13</h3><p class="sub">Municipios con inmuebles culturales en nivel crítico, prioridad de la intervención</p></div>
+        <div class="card"><h3 style="font-size:30px">18</h3><p class="sub">Municipios de Caldas en el área del Paisaje Cultural Cafetero (UNESCO, 2011)</p></div>
+      </div>
+      <div class="card" style="margin-top:20px"><h3>Cinco componentes</h3>
+        <ul class="dlist" style="margin:10px 0 0;padding-left:18px;line-height:1.55">
+          <li><b>C1 · Diagnóstico técnico y primeros auxilios patrimoniales:</b> estudios de patología, apuntalamientos y ficha única de daño.</li>
+          <li style="margin-top:6px"><b>C2 · Infraestructura cultural pública:</b> casas de la cultura, bibliotecas, museos y colecciones.</li>
+          <li style="margin-top:6px"><b>C3 · Vivienda cafetera y beneficiaderos en bahareque:</b> piloto demostrativo con el Comité de Cafeteros.</li>
+          <li style="margin-top:6px"><b>C4 · Escuela-Taller Italia–Caldas:</b> formación en bahareque, guadua, tapia y teja de barro, con el SENA y las universidades.</li>
+          <li style="margin-top:6px"><b>C5 · Gobernanza, lineamientos y memoria:</b> protocolo de riesgo patrimonial y archivo de memoria del sismo.</li>
+        </ul>
+        <p style="margin-top:14px"><a class="btn small" href="documentos/Propuesta_Cooperacion_Italia_Patrimonio_Caldas.pdf" target="_blank" rel="noopener">Descargar la propuesta (PDF, 13 páginas)</a></p>
+      </div>
+      <p class="srcnote">Fuente: Gobernación de Caldas, Secretaría de Cultura, «Propuesta de cooperación internacional — Caldas, patrimonio que se reconstruye» (octubre de 2026), con base en el informe de patologías de la infraestructura cultural (16 de septiembre de 2026).</p>
+    </div>
+  </section>
+
   <section class="band cream" id="documento" data-tab="documento" aria-labelledby="h-doc" style="scroll-margin-top:90px">
     <div class="wrap">
       <div class="shead"><div><small class="eyebrow">Seguimiento al PAE Caldas</small><h2 id="h-doc">Documento del PAE Caldas</h2><p>Descargue el Plan de Acción Específico con la Cartera Única a la última fecha de corte. Cada versión conserva su corte, así puede ver cómo avanza el plan.</p><div class="bar4" style="margin-top:10px"></div></div></div>
@@ -1708,7 +1731,7 @@ function renderResumen(d){
   bindGo($("#resumen"));glosarioAuto($("#resumen"));
 }
 /* Pestañas de exploración: una sección a la vez */
-const TAB_DE={banco:"respuesta",salud:"respuesta",vivienda:"respuesta",educacion:"respuesta",mapa:"mapa",consolidado:"municipios",tablero:"municipios",cartera:"plata",recursos:"plata",pais:"danos",danos:"danos",acciones:"respuesta",cronologia:"respuesta",documento:"documento",glosario:"documento"};
+const TAB_DE={cooperacion:"respuesta",banco:"respuesta",salud:"respuesta",vivienda:"respuesta",educacion:"respuesta",mapa:"mapa",consolidado:"municipios",tablero:"municipios",cartera:"plata",recursos:"plata",pais:"danos",danos:"danos",acciones:"respuesta",cronologia:"respuesta",documento:"documento",glosario:"documento"};
 function setTab(t,scroll){
   if(!$("#xtabs"))return;t=t||"mapa";
   $$("#xtabs [data-t]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
