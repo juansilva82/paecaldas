@@ -1193,7 +1193,7 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
     <div>
       <span class="eyebrow">Cartera Única · madurez de proyectos</span>
       <h1>Proyectos Fase III</h1>
-      <p class="lead">Proyectos que los municipios reportan con estudios y diseños definitivos (Fase III de la MGA: factibilidad) o ya listos para gestionar recursos. Son los que pueden presentarse de inmediato al Fondo Milagro, al SGR, a la Subcuenta Sismo 2026, a obras por impuestos o a cooperación.</p>
+      <p class="lead">Proyectos que los municipios reportan con estudios y diseños definitivos (Fase III de la MGA: factibilidad), listos para gestionar recursos. Son los que pueden presentarse de inmediato al Fondo Milagro, al SGR, a la Subcuenta Sismo 2026, a obras por impuestos o a cooperación.</p>
       <span class="pill" id="f3Corte">Cargando…</span>
     </div>
   </div></section>
@@ -1212,7 +1212,7 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
       <button class="btn small" type="button" id="f3Xlsx">Descargar Excel</button>
     </div>
     <div id="f3List" class="f3list"></div>
-    <div class="note info" style="margin-top:18px"><b class="t">Cómo entra un proyecto a esta lista</b>El municipio registra el proyecto en su reporte con la etapa «Factibilidad y diseños» o «Para gestión de recursos». La marca <em>Validado</em> indica que la Gobernación ya revisó el reporte del municipio; los demás son información reportada por el municipio, pendiente de validación.</div>
+    <div class="note info" style="margin-top:18px"><b class="t">Cómo entra un proyecto a esta lista</b>El municipio registra el proyecto en su reporte con la etapa «Factibilidad y diseños» o «Para gestión de recursos» y con <b>estudios y diseños definitivos</b>: sin diseños, un proyecto no es Fase III y no aparece aquí. La marca <em>Validado</em> indica que la Gobernación ya revisó el reporte del municipio; los demás son información reportada por el municipio, pendiente de validación.</div>
   </div></section>
   <section class="band white" id="f3PaneDep" style="padding-top:0" hidden><div class="wrap">
     <div class="shead" style="margin-bottom:14px"><div><small class="eyebrow">Banco departamental de proyectos</small><h2 id="bdTit">Proyectos de la Gobernación de Caldas</h2><p>Proyectos que estructura y gestiona la Gobernación: en ejecución, en contratación, viabilizados y en viabilización, más los de infraestructura social para atender la calamidad del sismo. Corte: <b id="bdCorte"></b>.</p></div></div>
@@ -1506,8 +1506,10 @@ function pubAgg(m,estado,act,rep,lb){
 
 /* Proyectos en Fase III (estudios y diseños definitivos) o listos para gestionar recursos — misma regla que el servidor */
 const ETAPAS_FASE3=["Factibilidad y diseños","Para gestión de recursos"];
+/* Fase III exige estudios y diseños definitivos: sin diseños un proyecto no es Fase III, diga lo que diga su etapa. */
+const esFase3=x=>ETAPAS_FASE3.includes(x.etapa)&&x.estudios==="Sí";
 function fase3Of(rep,m,estado){const I={};(rep.intervenciones||[]).forEach(x=>I[x.id]=x);
-  return(rep.proyectos||[]).filter(x=>ETAPAS_FASE3.includes(x.etapa)&&x.nombre).map(x=>{const iv=I[x.intervencion]||{};return{dane:m.dane,municipio:m.nombre,subregion:m.subregion,estado,id:x.id||"",nombre:x.nombre||"",objetivo:x.objetivo||"",producto:x.producto||"",localizacion:x.localizacion||"",beneficiarios:num(x.beneficiarios),etapa:x.etapa,linea:iv.linea||"",eje:iv.eje||"",taxonomia:iv.taxonomia||"",costo:num(x.costo),confirmado:num(x.confirmado),via:x.via||"",estudios:x.estudios||"",predio:x.predio||"",presupuesto:x.presupuesto||""}})}
+  return(rep.proyectos||[]).filter(x=>esFase3(x)&&x.nombre).map(x=>{const iv=I[x.intervencion]||{};return{dane:m.dane,municipio:m.nombre,subregion:m.subregion,estado,id:x.id||"",nombre:x.nombre||"",objetivo:x.objetivo||"",producto:x.producto||"",localizacion:x.localizacion||"",beneficiarios:num(x.beneficiarios),etapa:x.etapa,linea:iv.linea||"",eje:iv.eje||"",taxonomia:iv.taxonomia||"",costo:num(x.costo),confirmado:num(x.confirmado),via:x.via||"",estudios:x.estudios||"",predio:x.predio||"",presupuesto:x.presupuesto||""}})}
 
 /* ================= ESQUEMA DEL REPORTE ================= */
 const opts=a=>a.map(x=>[x,x]);
@@ -1531,7 +1533,7 @@ const F={
   {k:"cp",l:"De ese costo: corto plazo 2026–2027",type:"money"},{k:"mp",l:"Mediano plazo 2028–2030",type:"money"},{k:"_eje",l:"Eje (según la línea)",type:"derived"},
   {k:"taxonomia",l:"Código Taxonomía Nacional",type:"tax",cls:"full",hint:"Para el reporte a la UNGRD (formato FR-1703-SMD-11)"}],
  pro:[
-  {k:"intervencion",l:"Intervención principal",type:"ref",ref:"int",req:1,cls:"two"},{k:"etapa",l:"Etapa del proyecto",type:"select",o:opts(L.etapa),req:1,hint:"«Factibilidad y diseños» = Fase III MGA; se publica en Proyectos Fase III"},
+  {k:"intervencion",l:"Intervención principal",type:"ref",ref:"int",req:1,cls:"two"},{k:"etapa",l:"Etapa del proyecto",type:"select",o:opts(L.etapa),req:1,hint:"«Factibilidad y diseños» = Fase III MGA. Solo se publica en Proyectos Fase III si «Estudios y diseños» es «Sí»"},
   {k:"nombre",l:"Nombre del proyecto",req:1,cls:"two"},{k:"responsable",l:"Responsable",req:1},
   {k:"problema",l:"Problema",type:"textarea",req:1,cls:"full"},{k:"objetivo",l:"Objetivo",type:"textarea",req:1,cls:"full"},
   {k:"producto",l:"Producto"},{k:"localizacion",l:"Localización"},{k:"beneficiarios",l:"Beneficiarios",type:"number"},
@@ -1557,6 +1559,7 @@ function alertas(rep){
   IV.forEach(x=>{if(num(x.cp)+num(x.mp)>num(x.costo)&&(num(x.cp)||num(x.mp)))A.push({n:"crit",paso:2,id:x.id,t:`${x.id}: corto más mediano plazo supera el costo estimado`})});
   const usadas=new Set(IV.map(x=>x.necesidad));
   N.forEach(x=>{if(!usadas.has(x.id))A.push({n:"warn",paso:1,id:x.id,t:`${x.id}: necesidad sin intervención. Defina cómo se atenderá en el PAE`})});
+  P.forEach(x=>{if(ETAPAS_FASE3.includes(x.etapa)&&x.estudios!=="Sí")A.push({n:"warn",paso:3,id:x.id,t:`${x.id}: está en «${x.etapa}» sin estudios y diseños definitivos, así que no cuenta como Fase III. Si ya los tiene, marque «Estudios y diseños: Sí»; si no, cambie la etapa a perfil o prefactibilidad`})});
   IV.forEach(x=>{if(!num(x.costo))A.push({n:"warn",paso:2,id:x.id,t:`${x.id}: intervención sin costo (déjelo vacío si no hay estimación; no lo invente)`})});
   P.forEach(x=>{if(!num(x.costo))A.push({n:"warn",paso:3,id:x.id,t:`${x.id}: proyecto sin costo`})});
   [["nec",1],["int",2],["pro",3]].forEach(([t,p])=>(rep[KEY[t]]||[]).forEach(x=>{const m=F[t].filter(f=>f.req&&!String(x[f.k]||"").trim()&&f.type!=="ref");if(m.length)A.push({n:"warn",paso:p,id:x.id,t:`${x.id}: campos obligatorios sin diligenciar (${m.map(f=>f.l.toLowerCase()).join(", ")})`})}));
@@ -1732,7 +1735,7 @@ async function loadPublic(){
   renderRud();renderAgro();
   renderAcciones(accMerge(d.acciones),$("#pubAcc"));
   renderResumen(d);
-  initTablero(M);MP.M=M;MP.F3=d.fase3||[];renderMapa();renderEdu();renderViv();renderSalud();renderGob(Array.isArray(d.cifras)?d.cifras:(window.PAE_CIFRAS||[]));  // servidor sin «cifras» (versión anterior): usa las iniciales
+  initTablero(M);MP.M=M;MP.F3=(d.fase3||[]).filter(esFase3);renderMapa();renderEdu();renderViv();renderSalud();renderGob(Array.isArray(d.cifras)?d.cifras:(window.PAE_CIFRAS||[]));  // servidor sin «cifras» (versión anterior): usa las iniciales
 }
 
 /* ================= RESUMEN EN 30 SEGUNDOS, PESTAÑAS Y GLOSARIO ================= */
@@ -1793,7 +1796,7 @@ const GLOS={
   "UNGRD":"Unidad Nacional para la Gestión del Riesgo de Desastres. La entidad nacional que coordina la atención y la reconstrucción.",
   "EDANPRI":"Evaluación de daños y necesidades para la recuperación, que valora en pesos los daños por sector.",
   "Cartera Única":"La lista consolidada de todos los proyectos de reconstrucción de Caldas, con un mismo formato, que la Gobernación arma a partir de los reportes municipales.",
-  "Fase III":"Proyectos que ya tienen estudios o diseños, o que solo esperan recursos: los más cercanos a poder contratarse.",
+  "Fase III":"Proyectos con estudios y diseños definitivos (factibilidad de la MGA): los más cercanos a poder contratarse. Sin diseños, un proyecto no es Fase III.",
   "Obras por Impuestos":"Mecanismo por el que una empresa paga parte de su impuesto de renta construyendo directamente una obra pública.",
   "Fondo Milagro":"Fondo del Gobierno nacional para financiar la recuperación y la reconstrucción de las zonas afectadas por el sismo de 2026.",
   "SGR":"Sistema General de Regalías: recursos de la explotación minera y petrolera que se invierten en proyectos de las regiones.",
@@ -2298,7 +2301,7 @@ function renderPueblos(){
 /* ================= PROYECTOS FASE III ================= */
 let F3=null;
 async function loadFase3(){
-  try{const j=DEMO?await demo("publico"):await apiGet({action:"publico"});if(!j.ok)throw new Error(j.error);F3=j.datos.fase3||[];$("#f3Corte").textContent="Corte: "+fdt(j.datos.corte)+(DEMO?" · modo demostración":"")}
+  try{const j=DEMO?await demo("publico"):await apiGet({action:"publico"});if(!j.ok)throw new Error(j.error);F3=(j.datos.fase3||[]).filter(esFase3);$("#f3Corte").textContent="Corte: "+fdt(j.datos.corte)+(DEMO?" · modo demostración":"")}
   catch(e){$("#f3List").innerHTML='<div class="empty">No fue posible cargar los proyectos. Intente recargar la página.</div>';return}
   const opt=(sel,vals)=>{const cur=sel.value;sel.innerHTML=sel.options[0].outerHTML+vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");sel.value=cur};
   opt($("#f3Sub"),[...new Set(MUN.map(m=>m.subregion))].sort().map(x=>[x,x]));
