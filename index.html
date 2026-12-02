@@ -105,6 +105,14 @@ p{margin:0}
 .linkbtn{all:unset;cursor:pointer;color:var(--teal);text-decoration:underline;font-size:13.5px}
 
 /* hero */
+.iagrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.iacard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.iamedia{aspect-ratio:16/9;background:#0b2b2e;position:relative}.iamedia img,.iamedia video{width:100%;height:100%;object-fit:cover;display:block}
+.iamedia a{display:block;height:100%;position:relative}.iaplay{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--teal);display:grid;place-items:center;font-size:22px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.iamedia a:hover .iaplay{background:var(--gold-2);color:#fff}
+.iabody{padding:18px 20px 20px;display:grid;gap:8px;align-content:start;flex:1}.iabody h3{font-size:19px}.iabody p{margin:0;font-size:14.5px;color:var(--muted)}
+.iabody ul{margin:2px 0 6px 18px;padding:0;font-size:14px;display:grid;gap:3px}.iabody .btn{justify-self:start}
+@media (max-width:900px){.iagrid{grid-template-columns:1fr}}
 .hero{background:linear-gradient(160deg,#0b2b2e 0%,#0f4f50 45%,#13706d 75%,#58704a 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 230px,rgba(255,255,255,.05) 230px 231px);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px;align-items:center;padding-block:52px 56px}
@@ -1223,6 +1231,22 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
   </div></section>
 </div>
 
+<!-- =================== IA PARA EL PAE =================== -->
+<div id="v-ia" data-view hidden>
+  <section class="hero"><div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="eyebrow">Innovación al servicio de la reconstrucción</span>
+      <h1>IA para el PAE Caldas</h1>
+      <p class="lead">Tres herramientas de inteligencia artificial, desarrolladas con Wai Group, que trabajan sobre la información que los municipios cargan en esta plataforma: para consultar el PAE en lenguaje natural, hacer seguimiento a los municipios por WhatsApp y revisar la calidad de la Cartera Única de proyectos.</p>
+    </div>
+  </div></section>
+  <section class="band white"><div class="wrap">
+    <div class="shead"><span class="n">01</span><div><h2>Tres módulos, en video</h2><p>Demostraciones de cada herramienta en su versión piloto.</p></div></div>
+    <div class="iagrid" id="iaGrid"></div>
+    <div class="note info" style="margin-top:20px"><b class="t">Versión piloto</b>Las herramientas están en fase de prueba con el equipo coordinador de la reconstrucción. Sus resultados apoyan, y no reemplazan, la revisión técnica de la Gobernación.</div>
+  </div></section>
+</div>
+
 <!-- =================== OBRAS POR IMPUESTOS =================== -->
 <div id="v-pueblos" data-view hidden>
   <section class="hero photo" style="--img:url(img/pm/belalcazar-cristo-noche.jpg)"><div class="wrap oxihero">
@@ -1542,7 +1566,7 @@ function alertas(rep){
 /* ================= NAV / ROUTER ================= */
 function renderNav(){
   const v=(location.hash||"#inicio").slice(1);
-  let h=`<a href="#inicio">Consolidado</a><a href="#documento">Documento PAE</a><a href="#acciones">Acciones de la Gobernación</a><a href="#fase3">Proyectos Fase III</a><a href="#oxi">Obras por Impuestos</a><a href="#pueblos">Pueblos Milagro / ProCaldas</a>`;
+  let h=`<a href="#inicio">Consolidado</a><a href="#documento">Documento PAE</a><a href="#acciones">Acciones de la Gobernación</a><a href="#fase3">Proyectos Fase III</a><a href="#oxi">Obras por Impuestos</a><a href="#pueblos">Pueblos Milagro / ProCaldas</a><a href="#ia">IA para el PAE</a>`;
   if(SES&&SES.rol==="municipio")h+=`<a href="#municipio">Mi reporte</a>`;
   if(SES&&SES.rol==="gobernacion")h+=`<a href="#gobernacion">Panel Gobernación</a>`;
   if(SES&&SES.rol==="aliado")h+=`<a href="#gobernacion">Panel departamental</a>`;
@@ -1553,7 +1577,7 @@ function renderNav(){
   $$("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page")});
   const lb=$("#logoutBtn");if(lb)lb.addEventListener("click",()=>logout());
 }
-const VIEWS=["inicio","fase3","oxi","pueblos","ingresar","municipio","gobernacion"];
+const VIEWS=["inicio","fase3","oxi","pueblos","ia","ingresar","municipio","gobernacion"];
 function route(){
   let v=(location.hash||"#inicio").slice(1);
   const anc=["resumen",...Object.keys(TAB_DE)].includes(v)?v:null;
@@ -1571,12 +1595,24 @@ function route(){
   if(v==="fase3")loadFase3();
   if(v==="oxi")renderOxi();
   if(v==="pueblos")renderPueblos();
+  if(v==="ia")renderIA();
   if(v==="ingresar")initLogin();
   if(v==="municipio")openMunicipio();
   if(v==="gobernacion")openGob();
   if(!anc)scrollTo(0,0);
 }
 addEventListener("hashchange",route);
+
+/* ================= IA PARA EL PAE (videos de Wai Group) ================= */
+/* Para reproducir los videos dentro de la página, súbalos a videos/ y ponga la ruta en «src». */
+const IA_DROPBOX="https://www.dropbox.com/scl/fo/1t7fluir45vk7ro6si525/AEae47skRNMEjzgcXoGYO_A?rlkey=ppte3vlxfmh19owe4n77yemsc&dl=0";
+const IA_MODULOS=[
+ {n:"1",t:"Pregúntale al PAE",d:"Un asistente conversacional: cualquier persona escribe su pregunta en lenguaje natural y obtiene respuesta a partir de los reportes municipales, el documento PAE y las cifras de la reconstrucción.",u:["¿Cuántas viviendas afectadas reportó un municipio?","¿Qué proyectos de educación están en Fase III?","¿Cuánto falta por financiar en una línea del PAE?"],img:"img/ia/modulo-1.jpg",src:""},
+ {n:"2",t:"Agente de seguimiento por WhatsApp",d:"Un agente que acompaña a los enlaces municipales por WhatsApp: recuerda lo que falta en cada reporte, resuelve dudas del instructivo y avisa a la Gobernación el estado de cada municipio.",u:["Estado del reporte de los 27 municipios","Recordatorios de pendientes y fechas de corte","Respuestas a dudas sobre el diligenciamiento"],img:"img/ia/modulo-2.jpg",src:""},
+ {n:"3",t:"Revisión asistida de la cartera",d:"Revisa automáticamente la Cartera Única de proyectos y señala lo que conviene ajustar antes de validar: costos, coherencia con la línea del PAE, soportes y madurez de cada proyecto.",u:["Indicadores de calidad de la cartera","Observaciones por proyecto para la revisión técnica","Priorización de proyectos para financiación"],img:"img/ia/modulo-3.jpg",src:""}];
+function renderIA(){const el=$("#iaGrid");if(!el||el.innerHTML)return;
+  el.innerHTML=IA_MODULOS.map(m=>`<article class="iacard"><div class="iamedia">${m.src?`<video controls preload="none" playsinline poster="${m.img}" src="${m.src}"></video>`:`<a href="${IA_DROPBOX}" target="_blank" rel="noopener" aria-label="Ver el video de ${esc(m.t)}"><img src="${m.img}" alt="" loading="lazy"><span class="iaplay" aria-hidden="true">▶</span></a>`}</div>
+   <div class="iabody"><span class="eyebrow">Módulo ${m.n}</span><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><ul>${m.u.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${m.src?"":`<a class="btn ghost small" href="${IA_DROPBOX}" target="_blank" rel="noopener">Ver el video ↗</a>`}</div></article>`).join("")}
 
 /* ================= PÚBLICO ================= */
 const CAL=[
