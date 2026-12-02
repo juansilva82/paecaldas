@@ -25,6 +25,7 @@
 <script src="salud.js"></script>
 <script src="recursos-gob.js"></script>
 <script src="xlsx.js"></script>
+<script src="formulador.js"></script>
 <style>
 :root{
   --dark:#0b2b2e; --teal:#0f5c5c; --teal-2:#137070; --gold:#c8902a; --gold-2:#e2b04a; --green:#3a8a3f; --blue:#2a6fb0;
@@ -1192,6 +1193,7 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
     <div class="f3tabs" role="group" aria-label="Fuente de los proyectos" id="f3Tabs"><button type="button" data-t="mun" aria-pressed="true">Reportados por los municipios</button><button type="button" data-t="dep" aria-pressed="false">Banco departamental · Gobernación</button></div>
   </div></section>
   <section class="band white" id="f3PaneMun" style="padding-top:0"><div class="wrap">
+    <div class="f3promo"><div><span class="eyebrow" style="color:var(--gold-2)">Nuevo · para los municipios</span><h3>Formulador y validador MGA</h3><p>Un asistente dentro de la plataforma que lleva a cada municipio, pregunta por pregunta, por la Metodología General Ajustada del DNP; le dice qué le falta para llegar a Fase III y le entrega un preproyecto en PDF. Hay recursos para la reconstrucción: lo que se necesita son proyectos maduros.</p><p style="margin-top:12px"><a class="btn gold small" href="#ingresar">Ingresar y formular</a></p></div><ol><li>Elija una intervención de su PAE</li><li>Responda 10 pasos guiados con ejemplos</li><li>Revise el semáforo de madurez</li><li>Descargue el preproyecto y llévelo a la Cartera</li></ol></div>
     <div class="grid4" id="f3Kpis"></div>
     <div class="f3filters">
       <label>Subregión<select id="f3Sub"><option value="">Todas</option></select></label>
@@ -2354,7 +2356,8 @@ function logout(expired){SES=null;lsSet("pae.sesion",null);W=null;G=null;if(expi
 
 /* ================= ESPACIO DEL MUNICIPIO ================= */
 let W=null;          // {dane, data:{...}, rep, version, estado, paso, dirty, saving, ro}
-const STEPS=[["Identificación","1"],["Necesidades","2"],["Intervenciones","3"],["Proyectos","4"],["Revisión y envío","5"],["Observaciones","✉"],["Mi cuenta","⚙"]];
+const STEPS=[["Identificación","1"],["Necesidades","2"],["Intervenciones","3"],["Proyectos","4"],["Revisión y envío","5"],["Observaciones","✉"],["Mi cuenta","⚙"],["Formulador MGA","✎"]];
+const STEP_ORDER=[0,1,2,3,5,6,7,4]; // posición visual: el formulador va después de «Proyectos»
 async function openMunicipio(){
   if(W&&W.dane===SES.usuario){renderWS();return}
   $("#wsBody").innerHTML='<div class="empty">Cargando su reporte…</div>';
@@ -2396,9 +2399,9 @@ function renderHead(){
 }
 function renderSteps(){
   const A=alertas(W.rep),crit=p=>A.some(a=>a.n==="crit"&&a.paso===p);
-  const cnt=[null,W.rep.necesidades.length,W.rep.intervenciones.length,W.rep.proyectos.length,A.filter(a=>a.n==="crit").length||null,(W.data.observaciones||[]).length||null,null];
+  const cnt=[null,W.rep.necesidades.length,W.rep.intervenciones.length,W.rep.proyectos.length,A.filter(a=>a.n==="crit").length||null,(W.data.observaciones||[]).length||null,null,(W.rep.formulador||[]).length||null];
   const nav=$("#stepsNav");
-  if(nav.children.length!==STEPS.length)nav.innerHTML=STEPS.map(([t,n],i)=>`<button type="button" data-step="${i}"><i>${n}</i>${t} <span class="cnt"></span><span class="al" title="Tiene alertas críticas"></span></button>`).join("");
+  if(nav.children.length!==STEPS.length)nav.innerHTML=STEPS.map(([t,n],i)=>`<button type="button" data-step="${i}" style="order:${STEP_ORDER[i]}"><i>${n}</i>${t} <span class="cnt"></span><span class="al" title="Tiene alertas críticas"></span></button>`).join("");
   // se actualiza sin reemplazar los botones (evita perder clics mientras se escribe)
   [...nav.children].forEach((btn,i)=>{
     if(i===W.paso)btn.setAttribute("aria-current","step");else btn.removeAttribute("aria-current");
@@ -2407,7 +2410,7 @@ function renderSteps(){
   });
 }
 $("#stepsNav").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b)return;W.paso=+b.dataset.step;renderWS();$("#v-municipio").scrollIntoView()});
-function renderWS(){renderHead();renderSteps();const fn=[stepIdent,()=>stepList("nec"),()=>stepList("int"),()=>stepList("pro"),stepReview,stepObs,stepCuenta][W.paso];$("#wsBody").innerHTML="";fn();bindWS()}
+function renderWS(){renderHead();renderSteps();const fn=[stepIdent,()=>stepList("nec"),()=>stepList("int"),()=>stepList("pro"),stepReview,stepObs,stepCuenta,stepForm][W.paso];$("#wsBody").innerHTML="";fn();bindWS()}
 
 /* --- campos --- */
 function fieldHTML(f,obj,ctx,ro){
@@ -2465,7 +2468,7 @@ function summary(t,x){
 function itemAlerts(id){const A=alertas(W.rep).filter(a=>a.id===id);return A.length?`<ul class="alerts">${A.map(a=>`<li><span class="tag ${a.n}">${a.n==="crit"?"Crítica":"Advertencia"}</span>${esc(a.t.replace(id+": ",""))}</li>`).join("")}</ul>`:""}
 function stepList(t){
   const [title,desc,add,next]=STEPINFO[t],list=W.rep[KEY[t]];
-  const pre=t==="int"&&!W.rep.necesidades.length?'<div class="note">Registre primero al menos una necesidad: cada intervención debe apuntar a una.</div>':t==="pro"&&!W.rep.intervenciones.length?'<div class="note">Registre primero al menos una intervención: cada proyecto debe apuntar a una.</div>':"";
+  const pre=t==="int"&&!W.rep.necesidades.length?'<div class="note">Registre primero al menos una necesidad: cada intervención debe apuntar a una.</div>':t==="pro"&&!W.rep.intervenciones.length?'<div class="note">Registre primero al menos una intervención: cada proyecto debe apuntar a una.</div>':t==="pro"?'<div class="note info"><b class="t">¿Necesita estructurar un proyecto?</b>Use el <button type="button" class="linkbtn" data-go="7">Formulador MGA</button>: lo guía paso a paso por la metodología del DNP, valida si el proyecto ya está en Fase III y lo trae a esta lista con la etapa correcta.</div>':"";
   $("#wsBody").innerHTML=`<div class="listhead"><h2>${title}</h2><span class="muted">${list.length} registro(s)</span><button class="btn gold small" type="button" data-add="${t}">+ ${add}</button></div><p class="muted">${desc}</p>${pre}
    <div style="display:grid;gap:10px" id="list-${t}">${list.length?list.map((x,i)=>itemHTML(t,x,i,W.openId===x.id)).join(""):`<div class="empty">Aún no hay registros.<button class="btn gold small" type="button" data-add="${t}">+ ${add}</button></div>`}</div>
    ${list.length?`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-add="${t}">+ ${add}</button><button class="btn" type="button" data-go="${{nec:2,int:3,pro:4}[t]}">${next}</button></div>`:""}`;
@@ -2687,13 +2690,13 @@ async function importXlsx(file){
     const p=$("#wsBody");const box=document.createElement("div");box.className="panel";box.innerHTML=`<h3>Cargar «${esc(file.name)}»</h3><p>El archivo trae ${rep.necesidades.length} necesidades, ${rep.intervenciones.length} intervenciones y ${rep.proyectos.length} proyectos. <strong>Reemplazará</strong> el reporte actual (${W.rep.necesidades.length} N · ${W.rep.intervenciones.length} I · ${W.rep.proyectos.length} P).</p>${notas.length?`<ul class="alerts" style="margin:8px 0 12px">${notas.map(n=>`<li><span class="tag warn">Revisar</span>${esc(n)}</li>`).join("")}</ul>`:""}<div style="display:flex;gap:8px"><button class="btn" type="button" id="impOk">Reemplazar mi reporte</button><button class="btn ghost" type="button" id="impNo">Cancelar</button></div>`;
     p.prepend(box);box.scrollIntoView({behavior:"smooth"});
     $("#impNo").onclick=()=>box.remove();
-    $("#impOk").onclick=()=>{W.rep=rep;touch();W.paso=4;renderWS();toast("Excel cargado. Revise las alertas antes de enviar.")};
+    $("#impOk").onclick=()=>{rep.formulador=W.rep.formulador||[];W.rep=rep;touch();W.paso=4;renderWS();toast("Excel cargado. Revise las alertas antes de enviar.")};
   }catch(err){toast(err.message||"No se pudo leer el archivo",true)}
 }
 
 /* ================= PANEL DE LA GOBERNACIÓN ================= */
 let G=null;   // {reportes, acciones, tab, sel}
-const GT=[["Municipios","municipios"],["Cartera Única","cartera"],["Cartera frente al PAE","pae"],["Equivalencia PAE Nacional","nacional"],["Acciones","acciones"],["Cifras de la respuesta","cifras"],["Bitácora","bitacora"],["Mi cuenta","cuenta"]];
+const GT=[["Municipios","municipios"],["Cartera Única","cartera"],["Cartera frente al PAE","pae"],["Equivalencia PAE Nacional","nacional"],["Acciones","acciones"],["Cifras de la respuesta","cifras"],["Formulador MGA","formulador"],["Bitácora","bitacora"],["Mi cuenta","cuenta"]];
 async function openGob(force){
   if(G&&!force){renderG();return}
   $("#gBody").innerHTML='<div class="empty">Cargando los 27 reportes…</div>';
@@ -2703,7 +2706,7 @@ $("#gReload").addEventListener("click",()=>openGob(true));
 function renderG(){
   $("#gTabs").innerHTML=GT.map(([t,k])=>`<button type="button" data-g="${k}"${G.tab===k?' aria-current="step"':""}>${t}</button>`).join("");
   $("#gMeta").textContent=`${G.reportes.filter(r=>r.estado==="validado").length} validados · ${G.reportes.filter(r=>r.estado==="enviado").length} por revisar · ${G.reportes.filter(r=>r.estado==="sin iniciar").length} sin iniciar`;
-  ({municipios:G.sel?gMuni:gList,cartera:gCartera,pae:gPAE,nacional:gNacional,acciones:gAcciones,cifras:gCifras,bitacora:gBitacora,cuenta:gCuenta})[G.tab]();
+  ({municipios:G.sel?gMuni:gList,cartera:gCartera,pae:gPAE,nacional:gNacional,acciones:gAcciones,cifras:gCifras,bitacora:gBitacora,cuenta:gCuenta,formulador:gFormulador})[G.tab]();
 }
 $("#gTabs").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;G.tab=b.dataset.g;G.sel=null;renderG()});
 const repOf=r=>Object.assign(emptyRep(),r.reporte||{});
