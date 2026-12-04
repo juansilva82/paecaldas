@@ -1471,6 +1471,10 @@ const chip=e=>{const x=ESTADO[e]||ESTADO["sin iniciar"];return `<span class="chi
 let SES=lsGet("pae.sesion");
 async function apiGet(params){const u=new URL(API);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u,{cache:"no-store"});return r.json()}
 async function apiPost(body){const r=await fetch(API,{method:"POST",body:JSON.stringify(body)});return r.json()}
+/* Trazabilidad: deja en la bitácora lo que ocurre solo en el navegador (descargas, exportaciones, salida). */
+function traza(evento,detalle,dane){if(!SES)return;try{if(DEMO){const db=demoDB();demoLog(db,SES.usuario,dane||"",evento,detalle||"");demoSave(db);return}apiPost({action:"traza",token:SES.token,evento,detalle:String(detalle||"").slice(0,200),dane:dane||""}).catch(()=>{})}catch(e){}}
+if(window.XLSX&&XLSX.escribir){const _xe=XLSX.escribir;XLSX.escribir=function(h,n){traza("Descargó un Excel",n);return _xe.apply(this,arguments)}}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href*="documentos/"]');if(a)traza("Descargó un documento",decodeURIComponent((a.getAttribute("href")||"").split("/").pop()))},true);
 async function call(action,extra){
   if(DEMO)return demo(action,extra||{});
   const j=await apiPost(Object.assign({action,token:SES&&SES.token},extra||{}));
@@ -2385,7 +2389,7 @@ $("#f3Tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");i
 
 /* ================= LOGIN ================= */
 function initLogin(){
-  const s=$("#lgUser");if(!s.options.length)s.innerHTML=`<option value="">Seleccione…</option><option value="gobernacion">Gobernación de Caldas · equipo coordinador</option><option value="pnud-ungrd">PNUD · Enlace UNGRD (gestión)</option><option value="pnud">PNUD · Naciones Unidas (consulta)</option><option value="soporte.wai">Wai Group · soporte (gestión)</option><option value="procaldas">ProCaldas (consulta)</option><option value="alianza-efu">Alianza Empresas y Fundaciones Unidas por Colombia (consulta)</option><optgroup label="Municipios">${[...MUN].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")).map(m=>`<option value="${m.dane}">${esc(m.nombre)} (${m.dane})</option>`).join("")}</optgroup>`;
+  const s=$("#lgUser");if(!s.options.length)s.innerHTML=`<option value="">Seleccione…</option><option value="gobernacion">Gobernación de Caldas · equipo coordinador</option><option value="pnud-ungrd">PNUD · Enlace UNGRD (gestión)</option><option value="pnud">PNUD · Naciones Unidas (consulta)</option><option value="soporte.wai">Wai Group · soporte (gestión)</option><option value="procaldas">ProCaldas (gestión)</option><option value="alianza-efu">Alianza Empresas y Fundaciones Unidas por Colombia (gestión)</option><optgroup label="Municipios">${[...MUN].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")).map(m=>`<option value="${m.dane}">${esc(m.nombre)} (${m.dane})</option>`).join("")}</optgroup>`;
   $("#demoHint").hidden=!DEMO;
 }
 $("#loginForm").addEventListener("submit",async e=>{
@@ -2398,7 +2402,7 @@ $("#loginForm").addEventListener("submit",async e=>{
   }catch(err){msg.hidden=false;msg.textContent=err.message||"No fue posible ingresar"}
   finally{b.disabled=false;b.textContent="Ingresar"}
 });
-function logout(expired){SES=null;lsSet("pae.sesion",null);W=null;G=null;if(expired)toast("Su sesión expiró. Ingrese de nuevo.",true);location.hash="#ingresar";route()}
+function logout(expired){if(!expired)traza("Salió de la plataforma","");SES=null;lsSet("pae.sesion",null);W=null;G=null;if(expired)toast("Su sesión expiró. Ingrese de nuevo.",true);location.hash="#ingresar";route()}
 
 /* ================= ESPACIO DEL MUNICIPIO ================= */
 let W=null;          // {dane, data:{...}, rep, version, estado, paso, dirty, saving, ro}

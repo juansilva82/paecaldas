@@ -285,6 +285,7 @@ function fxCartera(p) {
 const FX_IMG = {};
 async function fxImg(u) { if (FX_IMG[u]) return FX_IMG[u]; try { const b = await (await fetch(u)).blob(); FX_IMG[u] = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); } catch (e) { FX_IMG[u] = u; } return FX_IMG[u]; }
 async function fxPDF(p, muniOverride) {
+  try { traza("Generó un preproyecto en PDF", (p.id || "") + " · " + (p.nombre || "").slice(0, 120), muniOverride || (W && W.dane) || ""); } catch (e) {}
   const w = window.open("", "_blank");
   if (!w) { toast("Permita las ventanas emergentes para descargar el PDF", true); return; }
   w.document.write("<p style=\"font:14px sans-serif;padding:20px\">Preparando el preproyecto…</p>");
