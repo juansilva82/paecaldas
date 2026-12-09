@@ -178,6 +178,31 @@ p{margin:0}
 #cifT select{max-width:260px}
 .oxihero{display:grid;grid-template-columns:minmax(0,900px);gap:36px;align-items:center}
 .oxilogo{background:#fff;border-radius:18px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.3)}.oxilogo img{display:block;width:100%;border-radius:10px}
+.pckpi{grid-template-columns:repeat(4,1fr)}.pckpi b{font-size:clamp(20px,2.2vw,28px)!important;white-space:nowrap}
+.pcgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pcc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pcc.wide{grid-column:1/-1}
+.pcc header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pcc h3{margin:0;font:800 19px/1.25 var(--head);color:var(--dark)}
+.pcc p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.pctag{font:700 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;color:#fff;background:var(--teal)}
+.pctag.salud{background:#b8452f}.pctag.edu{background:var(--green)}
+.pcst{font:700 12px var(--body);padding:4px 10px;border-radius:99px;border:1px solid}
+.pcst.ok{color:#1f6b45;border-color:#9fd0b3;background:#eaf6ef}.pcst.mid{color:#8a5a00;border-color:#f0cf87;background:#fff6e2}.pcst.plan{color:#3d5a80;border-color:#b9c8dc;background:#eef3f9}
+.pcm{display:flex;align-items:baseline;gap:10px;background:var(--cream);border-radius:12px;padding:10px 14px}
+.pcm b{font:800 22px var(--head);color:var(--dark);white-space:nowrap}.pcm span{font-size:13.5px;color:var(--muted)}
+.pcal{font-size:13px!important;color:var(--muted)!important;margin-top:auto!important;padding-top:6px;border-top:1px solid var(--line)}
+.pcbars{display:grid;gap:7px}.pcbars div{display:grid;grid-template-columns:170px 1fr 64px;gap:10px;align-items:center;font-size:13.5px}
+.pcbars i{height:10px;background:#e8ece9;border-radius:99px;overflow:hidden}.pcbars em{display:block;height:100%;background:var(--green);border-radius:99px}.pcbars em.run{background:repeating-linear-gradient(45deg,var(--gold),var(--gold) 6px,#f3d48c 6px,#f3d48c 12px)}
+.pcbars b{font-weight:800;text-align:right}
+.pcsedes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pcsedes div{background:var(--cream);border-radius:12px;padding:12px 14px;border-top:4px solid var(--gold)}.pcsedes b{display:block;font:800 14.5px/1.3 var(--head);color:var(--dark)}.pcsedes span{font-size:13px;color:var(--muted)}
+.pcsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:pc}
+.pcsteps li{counter-increment:pc;background:#fff;border-radius:14px;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line)}
+.pcsteps li::before{content:counter(pc);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px var(--head)}
+.pcsteps b{display:block;font:800 15px var(--head);color:var(--dark)}.pcsteps span{font-size:13.5px;color:var(--muted)}
+.pcdoc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border-left:6px solid var(--green)}.pcdoc b{font:800 17px var(--head);color:var(--dark)}.pcdoc span{font-size:13.5px;color:var(--muted)}.pcdoc em{font-style:normal;font-weight:800;color:var(--green);margin-top:auto}.pcdoc:hover{border-color:var(--gold)}
+@media (max-width:1000px){.pcgrid{grid-template-columns:1fr}.pcsedes{grid-template-columns:1fr 1fr}.pcsteps{grid-template-columns:1fr 1fr}.pckpi{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pcsteps{grid-template-columns:1fr}.pcbars div{grid-template-columns:120px 1fr 56px}}
 .pmkpi{grid-template-columns:repeat(5,1fr)}.pmkpi b{font-size:clamp(20px,2.2vw,28px)!important;white-space:nowrap}.pmlist>div{padding:9px 0;border-top:1px solid var(--line)}.pmlist>div:first-child{border-top:0}.pmlist b{display:block}.pmlist span{display:block;color:var(--muted);font-size:14px}.pm3{grid-template-columns:repeat(3,1fr)}
 .pmdep{display:grid;gap:12px}.pmd{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.pmd.on{border:2px solid var(--green);background:#eef6f0}.pmd>b{display:block;font:800 15px var(--head);margin-bottom:8px;color:var(--dark)}.pmd>div{display:flex;flex-wrap:wrap;gap:8px}
 .pmm{display:inline-flex;align-items:center;gap:8px;background:var(--white,#fff);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px}.pmm em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.pmm.tbd{border-style:dashed;color:var(--muted)}
@@ -1332,6 +1357,88 @@ footer .logos{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
   </div></section>
 </div>
 
+<!-- =================== PROCALDAS =================== -->
+<div id="v-procaldas" data-view hidden>
+  <section class="hero photo" style="--img:url(img/respuesta-equipo.jpg)"><div class="wrap oxihero">
+    <div>
+      <span class="eyebrow">Sector privado · gestión y articulación</span>
+      <h1>ProCaldas en la reconstrucción</h1>
+      <p class="lead">Desde el sismo del 10 de agosto, ProCaldas articula empresas, fundaciones, gremios y entidades públicas para movilizar recursos y capacidades hacia las comunidades afectadas, acompañando cada donación desde la necesidad hasta la entrega.</p>
+      <div class="oxikpi pckpi"><div><b class="num">$516 M</b><span>en donaciones con monto confirmado</span></div><div><b class="num">5</b><span>iniciativas en curso</span></div><div><b class="num">16</b><span>sedes educativas en gestión</span></div><div><b class="num">1</b><span>hospital: SES Hospital de Caldas</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="band white"><div class="wrap">
+    <div class="shead"><span class="n">01</span><div><h2>Las iniciativas</h2><p>Educación y salud concentran el trabajo: escuelas que vuelven a abrir y un hospital que recupera su capacidad de atención.</p></div></div>
+    <div class="pcgrid">
+      <article class="pcc">
+        <header><span class="pctag edu">Educación · Anserma</span><span class="pcst ok">Materiales entregados</span></header>
+        <h3>I.E. Ocuzca, sede Chavarquía</h3>
+        <p>Reconstrucción y dotación integral de la escuela con el sistema industrializado de Eternit, ya entregado en sitio. Se gestiona el montaje y sigue la dotación: mobiliario de aulas, equipos deportivos y tecnológicos y restaurante escolar.</p>
+        <div class="pcm"><b>$146.968.099</b><span>donación total</span></div>
+        <p class="pcal"><b>Aliados:</b> RedPro, Fundación Bancolombia, Alcaldía de Anserma, Eternit y ProCaldas</p>
+      </article>
+      <article class="pcc">
+        <header><span class="pctag salud">Salud · Manizales</span><span class="pcst ok">En ejecución</span></header>
+        <h3>SES Hospital de Caldas</h3>
+        <p><b>Dotación neonatal:</b> ventilador neonatal de alta frecuencia, monitor de signos vitales e incubadora híbrida ($245.000.000).</p>
+        <p><b>Infraestructura:</b> ventilación del laboratorio clínico y hemodinamia, red de acueducto, pisos, muros, cielos rasos y ascensor ($124.303.983).</p>
+        <div class="pcbars">
+          <div><span>Ventilación y acueducto</span><i><em style="width:100%"></em></i><b>100 %</b></div>
+          <div><span>Obras civiles</span><i><em style="width:90%"></em></i><b>90 %</b></div>
+          <div><span>Ascensor</span><i><em style="width:100%" class="run"></em></i><b>En curso</b></div>
+        </div>
+        <div class="pcm"><b>$369.303.983</b><span>en dos donaciones</span></div>
+        <p class="pcal"><b>Aliados:</b> RedPro, Fundación Bancolombia y ProPacífico</p>
+      </article>
+      <article class="pcc">
+        <header><span class="pctag edu">Educación · 10 escuelas</span><span class="pcst mid">Diseño y revisión estructural</span></header>
+        <h3>Reto Solidario</h3>
+        <p>Arquitectos de la región diseñan y Etex dona los materiales para reconstruir diez escuelas afectadas, con soluciones a la medida de cada comunidad educativa.</p>
+        <p><b>Primera intervención:</b> I.E. El Águila, sede central, en Belalcázar. Ya tiene diseño arquitectónico ganador; con la revisión estructural se definirán cantidades, materiales y presupuesto.</p>
+        <p class="pcal"><b>Aliados:</b> Sociedad Colombiana de Arquitectos – Regional Caldas, Etex, Proteja y ProCaldas</p>
+      </article>
+      <article class="pcc">
+        <header><span class="pctag edu">Educación · Viterbo</span><span class="pcst plan">Planeación</span></header>
+        <h3>I.E. Nazario Restrepo, sede Antonio Nariño</h3>
+        <p>Conversaciones para una donación que recupere la sede, con ProCaldas acompañando la información y las alternativas para definir el alcance.</p>
+        <div class="pcm"><b>Hasta 300 m²</b><span>de construcción para aulas</span></div>
+        <p class="pcal"><b>Aliado:</b> Alianza de Empresarios y Fundaciones Unidas por Colombia</p>
+      </article>
+      <article class="pcc wide">
+        <header><span class="pctag edu">Educación · 4 municipios</span><span class="pcst plan">Planeación y estructuración</span></header>
+        <h3>Infraestructura educativa con un grupo empresarial nacional</h3>
+        <p>Se identifican y planean alternativas de donación para cuatro sedes. ProCaldas acompaña la recopilación de información, las necesidades y el alcance de cada intervención; los presupuestos y montos se definirán en la estructuración.</p>
+        <div class="pcsedes">
+          <div><b>I.E. Santa Teresita</b><span>Chinchiná</span></div>
+          <div><b>I.E. El Horro, sede El Paraíso</b><span>Anserma</span></div>
+          <div><b>I.E. El Socorro, sede central</b><span>Viterbo</span></div>
+          <div><b>I.E. Efrén Cardona, sede central</b><span>Marulanda</span></div>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="band cream"><div class="wrap">
+    <div class="shead"><span class="n">02</span><div><h2>El papel de ProCaldas</h2><p>Más que gestionar recursos: conectar las necesidades del territorio con las capacidades del sector privado y acompañar cada iniciativa hasta su entrega, para que los donantes sepan con claridad a dónde llegó su aporte.</p></div></div>
+    <ol class="pcsteps">
+      <li><b>Identificar</b><span>y priorizar las necesidades del territorio</span></li>
+      <li><b>Vincular</b><span>empresas, fundaciones y donantes</span></li>
+      <li><b>Articular</b><span>con alcaldías y entidades departamentales</span></li>
+      <li><b>Validar</b><span>la información técnica y presupuestal</span></li>
+      <li><b>Estructurar</b><span>cada intervención con los aliados</span></li>
+      <li><b>Hacer seguimiento</b><span>a compromisos y entregas</span></li>
+      <li><b>Consolidar</b><span>soportes y trazabilidad de las donaciones</span></li>
+      <li><b>Acompañar</b><span>a los donantes durante todo el proceso</span></li>
+    </ol>
+    <div class="grid2" style="margin-top:22px;align-items:stretch">
+      <div class="note" style="margin:0"><b class="t">¿Su empresa o fundación quiere aportar?</b>ProCaldas conecta cada donación con una necesidad validada en el territorio. Conozca también la cartera de <a href="#oxi">Obras por Impuestos</a> y la iniciativa <a href="#pueblos">Pueblos Milagro Turísticos</a>.</div>
+      <a class="card pcdoc" href="documentos/ProCaldas_en_la_reconstruccion_dic2026.pdf" target="_blank" rel="noopener"><b>Informe de ProCaldas</b><span>Gestión y articulación para la reconstrucción de Caldas · 9 de diciembre de 2026 · PDF, 4 páginas</span><em>Descargar ↓</em></a>
+    </div>
+    <p class="srcnote">Fuente: ProCaldas, «ProCaldas en la reconstrucción. Gestión y articulación para la reconstrucción de Caldas – 2026», 9 de diciembre de 2026. Montos en pesos colombianos.</p>
+  </div></section>
+</div>
+
 <div id="v-oxi" data-view hidden>
   <section class="hero photo" style="--img:url(img/oxi/p5-render.jpg)"><div class="wrap oxihero">
     <div>
@@ -1580,7 +1687,7 @@ function alertas(rep){
 /* ================= NAV / ROUTER ================= */
 function renderNav(){
   const v=(location.hash||"#inicio").slice(1);
-  let h=`<a href="#inicio">Consolidado</a><a href="#documento">Documento PAE</a><a href="#acciones">Acciones de la Gobernación</a><a href="#fase3">Proyectos Fase III</a><a href="#oxi">Obras por Impuestos</a><a href="#pueblos">Pueblos Milagro / ProCaldas</a><a href="#ia">IA para el PAE</a>`;
+  let h=`<a href="#inicio">Consolidado</a><a href="#documento">Documento PAE</a><a href="#acciones">Acciones de la Gobernación</a><a href="#fase3">Proyectos Fase III</a><a href="#oxi">Obras por Impuestos</a><a href="#pueblos">Pueblos Milagro</a><a href="#procaldas">ProCaldas</a><a href="#ia">IA para el PAE</a>`;
   if(SES&&SES.rol==="municipio")h+=`<a href="#municipio">Mi reporte</a>`;
   if(SES&&SES.rol==="gobernacion")h+=`<a href="#gobernacion">Panel Gobernación</a>`;
   if(SES&&SES.rol==="aliado")h+=`<a href="#gobernacion">Panel departamental</a>`;
@@ -1591,7 +1698,7 @@ function renderNav(){
   $$("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page")});
   const lb=$("#logoutBtn");if(lb)lb.addEventListener("click",()=>logout());
 }
-const VIEWS=["inicio","fase3","oxi","pueblos","ia","ingresar","municipio","gobernacion"];
+const VIEWS=["inicio","fase3","oxi","pueblos","procaldas","ia","ingresar","municipio","gobernacion"];
 function route(){
   let v=(location.hash||"#inicio").slice(1);
   const anc=["resumen",...Object.keys(TAB_DE)].includes(v)?v:null;
